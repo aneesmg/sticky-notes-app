@@ -8,26 +8,24 @@ function getRandomColor() {
   return noteColors[Math.floor(Math.random() * noteColors.length)].name
 }
 
+const STORAGE_KEY = 'sticky-notes-app'
+
 function EmptyState() {
   return (
-    <div className="glass rounded-2xl p-10 max-w-md mx-auto mt-16 text-center">
-      <div className="text-5xl mb-4 opacity-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="mx-auto text-gray-500">
-          <path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z" />
-          <path d="M15 3v6h6" />
-          <path d="M10 16s2 2 4 0 4-4 4-4" />
+    <div className="text-center mt-28">
+      <div className="w-14 h-14 mx-auto mb-5 rounded-2xl border border-dashed border-white/8 flex items-center justify-center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="text-gray-600">
+          <path d="M12 5v14M5 12h14" />
         </svg>
       </div>
-      <h2 className="font-heading text-lg text-gray-300 mb-2">No notes yet</h2>
-      <p className="font-body text-sm text-gray-500">
-        Write your first note above and it will appear here.
-      </p>
+      <h2 className="font-heading text-base text-gray-500 mb-1">No notes yet</h2>
+      <p className="font-body text-sm text-gray-700">Write or speak a note to get started</p>
     </div>
   )
 }
 
 function App() {
-  const [notes, setNotes] = useLocalStorage('sticky-notes', [])
+  const [notes, setNotes] = useLocalStorage(STORAGE_KEY, [])
 
   const addNote = useCallback((text) => {
     const trimmed = text.trim()
@@ -45,13 +43,11 @@ function App() {
   return (
     <div className="min-h-screen p-4 sm:p-6">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center justify-center gap-3 mb-8">
-          <h1 className="text-2xl sm:text-3xl font-heading font-bold text-white">
+        <div className="text-center mb-10">
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold text-white/90 tracking-tight">
             Sticky Notes
           </h1>
-          <span className="font-body text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full border border-white/10">
-            {label}
-          </span>
+          <span className="font-body text-xs text-gray-600">{label}</span>
         </div>
         <NoteForm addNote={addNote} />
         {notes.length === 0 ? <EmptyState /> : <NotesGrid notes={notes} deleteNote={deleteNote} />}

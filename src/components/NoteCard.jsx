@@ -10,20 +10,18 @@ export default function NoteCard({ note, deleteNote }) {
     <>
       <div
         onClick={() => setOpen(true)}
-        className={`${color.bg} ${color.border} backdrop-blur-md rounded-2xl p-4 border cursor-pointer break-inside-avoid transition-all duration-200 hover:scale-[1.02] hover:shadow-lg`}
+        className={`${color.bg} ${color.border} backdrop-blur-md rounded-2xl p-4 border cursor-pointer break-inside-avoid transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl animate-fade-in`}
       >
-        <div className="flex items-center justify-between mb-2">
-          <span className={`text-[10px] uppercase tracking-widest ${color.text} font-heading font-semibold`}>
-            {note.color}
-          </span>
+        <div className="flex items-center justify-between mb-3">
+          <div className={`w-2 h-2 rounded-full ${color.dot}`} />
           <button
             onClick={(e) => { e.stopPropagation(); deleteNote(note.id) }}
-            className="text-gray-500 hover:text-red-400 transition-colors text-sm"
+            className="text-gray-600 hover:text-red-400 transition-colors text-sm leading-none"
           >
             ✕
           </button>
         </div>
-        <p className="text-white text-sm font-body leading-relaxed whitespace-pre-wrap break-words">
+        <p className="text-gray-200 text-sm font-body leading-relaxed whitespace-pre-wrap break-words">
           {note.text}
         </p>
       </div>
